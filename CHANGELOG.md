@@ -1,24 +1,44 @@
 # Changelog
 
-## [0.0.5a2](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.5a2) (2025-12-18)
+## [0.0.7a1](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.7a1) (2026-12-02)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.5a1...0.0.5a2)
-
-**Merged pull requests:**
-
-- chore: Configure Renovate [\#32](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/32) ([renovate[bot]](https://github.com/apps/renovate))
-
-## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.5a1) (2025-11-05)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.4...0.0.5a1)
-
-**Closed issues:**
-
-- Wrong voice or accent when playing sound [\#7](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/issues/7)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a4...0.0.7a1)
 
 **Merged pull requests:**
 
-- Update requirements.txt [\#30](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/30) ([JarbasAl](https://github.com/JarbasAl))
+- fix\(deps\): allow ovos-plugin-manager 3 [\#60](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/60) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.6a4](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.6a4) (2026-09-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a3...0.0.6a4)
+
+**Merged pull requests:**
+
+- Update actions/checkout action to v7 [\#51](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/51) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.0.6a3](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.6a3) (2026-08-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a2...0.0.6a3)
+
+**Merged pull requests:**
+
+- docs: lead with self-hosting; retire dead public server [\#56](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/56) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.6a2](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.6a2) (2026-08-01)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a1...0.0.6a2)
+
+**Merged pull requests:**
+
+- docs: rewrite README in Simplified Technical English [\#54](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/54) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.6a1) (2026-06-16)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.5...0.0.6a1)
+
+**Merged pull requests:**
+
+- chore: add missing shared CI workflows [\#49](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/49) ([JarbasAl](https://github.com/JarbasAl))
 
 
 
