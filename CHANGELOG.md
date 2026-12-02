@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.7a1) (2026-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a4...0.0.7a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): allow ovos-plugin-manager 3 [\#60](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/pull/60) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a4](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/tree/0.0.6a4) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/compare/0.0.6a3...0.0.6a4)
