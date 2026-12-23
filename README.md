@@ -1,86 +1,76 @@
-## Description
+# OVOS TTS Server Plugin
 
-This plugin connects OpenVoiceOS to an [OpenVoiceOS TTS Server](https://github.com/OpenVoiceOS/ovos-tts-server) instance. It sends text to the server and returns the synthesized audio to OVOS.
+<!-- agent-hint
+covers: what the plugin does, install, configuration keys, one Python example and the documentation pages
+source: ovos_tts_plugin_server/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
+
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin sends text to an [OpenVoiceOS TTS Server](https://github.com/OpenVoiceOS/ovos-tts-server) over HTTP. It saves the audio that the server returns. The default configuration of OpenVoiceOS selects this plugin.
 
 ## Install
 
 ```bash
-pip install ovos-tts-plugin-server
+uv pip install --prerelease=allow ovos-tts-plugin-server
 ```
+
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. Use `--prerelease=allow`, because the stable release 0.0.5 has a different list of public servers, has no fallback to the legacy endpoint and needs `ovos-plugin-manager` below version 3.
+
+The device must reach a TTS server: your own server or a public one.
 
 ## Configuration
 
+Put the keys in `mycroft.conf`:
+
 ```json
+{
   "tts": {
     "module": "ovos-tts-plugin-server",
     "ovos-tts-plugin-server": {
-        "host": "https://tts.smartgic.io/piper",
-        "v2": true,
-        "verify_ssl": true,
-        "tts_timeout": 5
-     }
- } 
-```
-
-- `host`: the URL of the TTS server. The plugin appends `/synthesize` to this URL.
-- `v2`: use the v2 API, if the server offers it.
-- `verify_ssl`: verify the server's SSL certificate. Set this to `false` for a self-signed certificate, but see the [security warning](#security-warning) before you do.
-- `tts_timeout`: timeout, in seconds, for a request to the server. The default is 5 seconds.
-
-### v2 API (ovos-tts-server 0.0.3a10 and later)
-
-If the TTS server plugin supports v2, set `v2` to `true` to use the newer API. The `host` value stays the same either way. For example, it stays `https://tts.smartgic.io/piper` regardless of the `v2` setting.
-
-### Security warning
-
-You can set `verify_ssl` to `false` to disable SSL verification, but this is not recommended. Use it only for testing. For production, use a private CA or a certificate from [Let's Encrypt](https://letsencrypt.org/) instead.
-
-## Self-hosting (recommended)
-
-Run your own server. Your text stays on your own hardware, you do not depend on
-somebody else's uptime, and you pick the voices.
-
-```bash
-pip install ovos-tts-server phoonnx
-ovos-tts-server --engine ovos-tts-plugin-phoonnx
-```
-
-[phoonnx](https://github.com/TigreGotico/phoonnx) is the recommended engine: it
-runs ONNX voices on CPU across 1000+ languages, downloads a voice the first time
-it is used, and can pick a default voice per language, so one server covers all
-of them. A prebuilt image is available too — see phoonnx's
-[docker docs](https://github.com/TigreGotico/phoonnx/blob/dev/docs/docker.md).
-
-Then point this plugin at it:
-
-```json
-  "tts": {
-    "module": "ovos-tts-plugin-server",
-    "ovos-tts-plugin-server": {
-      "host": "https://your-server.example",
-      "v2": true
+      "host": "http://localhost:9666",
+      "v2": true,
+      "verify_ssl": true,
+      "tts_timeout": 5
     }
   }
+}
 ```
 
-## Public servers
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `host` | not set | The URL of one server, or a list of URLs. |
+| `v2` | `true` | The plugin asks `/v2/synthesize` first. With `false`, it asks only `/synthesize/<text>`. |
+| `verify_ssl` | `true` | The plugin checks the TLS certificate of the server. |
+| `tts_timeout` | `5` | The timeout in seconds of each HTTP request. |
+| `voice` | `default` | The voice name for the server. With `default`, the plugin sends no voice. |
+| `lang` | the global `lang` | The language when a call gives none. |
 
-With no `host` configured, the plugin falls back to public servers.
+When `host` is not set, the plugin sends each sentence to a public server. To keep your text on your own hardware, [run your own server](docs/servers.md).
 
-> **These are a community courtesy, not a service.** They exist so you can try
-> OVOS without setting anything up first. They are provided on a best-effort
-> basis with **no guarantees** of uptime, latency, voice availability, privacy,
-> or continued existence, and they can change or disappear without notice. They
-> are meant for demos, evaluation and onboarding — **not for production, and
-> not for anything you would not want a third party to receive**.
->
-> For anything beyond trying it out, [self-host](#self-hosting-recommended).
+## Example
 
-## Related projects
+This program needs a server on `localhost` port 9666:
 
-- [OpenVoiceOS/ovos-tts-server](https://github.com/OpenVoiceOS/ovos-tts-server) — the TTS server this plugin talks to.
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) — loads and configures this plugin inside OVOS.
+```python
+from ovos_tts_plugin_server import OVOSServerTTS
+
+tts = OVOSServerTTS(config={"host": "http://localhost:9666"})
+tts.get_tts("Hello world", "hello.wav", lang="en-US")
+```
+
+`get_tts` writes the audio to `hello.wav` and returns `("hello.wav", None)`.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Servers](docs/servers.md) | Run your own server, use several servers, and know the public servers. |
+| [Requests](docs/requests.md) | What the plugin sends, the order of the servers, fallback, errors and cache. |
+| [Use from Python](docs/python.md) | The class, its signatures and its entry points. |
+| [TTS Server Deployment](https://openvoiceos.github.io/beta-technical-manual/tts-server-deployment/) | The page of the OVOS technical manual about a TTS server and this plugin. |
 
 ## License
 
-Apache-2.0
+Apache-2.0. See [LICENSE](LICENSE).
