@@ -48,5 +48,5 @@ Checks and releases:
 
 - `opm-check.yml` checks that `ovos-plugin-manager` finds the plugin.
 - `license_check.yml` and `pip_audit.yml` check the dependencies.
-- `release_workflow.yml` publishes an alpha release when a pull request merges into `dev`. Do not edit `version.py`.
+- `release_workflow.yml` publishes an alpha release when a pull request merges into `dev`. It makes none when the pull request changes only documentation, or when `allcontributors[bot]` or `pre-commit-ci[bot]` opens it. Do not edit `version.py`.
 - A change to a config key, a default, a public server or an entry point needs the same change in the README and `docs/`.

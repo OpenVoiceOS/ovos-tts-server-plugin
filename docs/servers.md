@@ -17,10 +17,10 @@ With your own server, your text stays on your hardware. You do not depend on the
 1. Install the server and a TTS engine:
 
    ```bash
-   uv pip install --prerelease=allow ovos-tts-server phoonnx
+   uv pip install --prerelease=allow ovos-tts-server "phoonnx[espeak]"
    ```
 
-   The command accepts prereleases, as the documentation of the two packages asks.
+   The command accepts prereleases, as the documentation of the two packages asks. The `espeak` extra installs the phonemizer that the default voices of many languages need, English included. Some voices need a different extra: read the [phoonnx installation page](https://github.com/TigreGotico/phoonnx/blob/dev/docs/installation.md).
 
 2. Start the server:
 
@@ -70,7 +70,7 @@ Write each URL without a final slash. The plugin adds the endpoint path to the v
 
 ## Public servers
 
-When `host` is not set, the plugin uses these servers. It puts them in a random order for each request.
+When `host` is not set, the plugin uses these servers. It puts them in a random order for each sentence that it synthesizes.
 
 - `https://tts.openvoiceos.pt`
 - `https://tts.smartgic.io/piper`
@@ -78,11 +78,13 @@ When `host` is not set, the plugin uses these servers. It puts them in a random 
 > **The public servers are a community courtesy for demos.** They give no guarantee of uptime,
 > latency, voices or privacy. They can change or stop without notice.
 
-The server that answers receives each sentence that the plugin sends to it. Do not use the public servers in production, or for text that a third party must not receive.
+The plugin sends the sentence to each server that it tries. A server that answers with an error receives it too. Do not use the public servers in production, or for text that a third party must not receive.
 
 ## TLS certificates
 
-The plugin checks the TLS certificate of the server. To turn off the check, set `verify_ssl` to `false`. The plugin then writes a warning to the log. Use this value only for tests. For normal use, get a certificate from a private certificate authority or from [Let's Encrypt](https://letsencrypt.org/).
+The plugin checks the TLS certificate of the server. To turn off the check, set `verify_ssl` to `false`. The plugin then writes a warning to the log. Use this value only for tests. For normal use, get a certificate from [Let's Encrypt](https://letsencrypt.org/) or from a private certificate authority.
+
+The HTTP library of the plugin does not trust a private authority by default. For a private authority, set the environment variable `REQUESTS_CA_BUNDLE` of the `ovos-audio` process to a file with its certificate. The library then trusts only the certificates in that file.
 
 ---
 [Home](index.md) · [Next →](requests.md)

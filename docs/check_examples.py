@@ -69,8 +69,14 @@ defaults = [ast.unparse(d) for d in get_tts.args.defaults]
 required = len(args) - len(defaults)
 signature = ", ".join(args[:required] + [f"{a}={d}" for a, d in zip(args[required:], defaults)])
 check("get_tts signature", re.search(r"`get_tts\(([^)]*)\)`", PAGES["docs/python.md"]).group(1), signature)
-check("endpoints in source", ["{base_url}/v2/synthesize" in SOURCE, "{base_url}/synthesize/{sentence}" in SOURCE],
-      [True, True])
+urls = [ast.unparse(n.value)[2:-1] for n in ast.walk(tree)
+        if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == "url"]
+endpoints = re.findall(r"^\| `GET <host>([^`]+)`", PAGES["docs/requests.md"], re.M)
+check("endpoints", sorted(e.replace("<text>", "{sentence}") for e in endpoints),
+      sorted(u.replace("{base_url}", "") for u in urls))
+sent = {k.value for n in ast.walk(tree) if isinstance(n, ast.Dict) for k in n.keys if isinstance(k, ast.Constant)}
+parameters = re.findall(r"^\| `(\w+)` \|", PAGES["docs/requests.md"], re.M)
+check("query parameters", sorted(parameters), sorted(sent))
 message = re.search(r'RemoteTTSException\("([^"]+)"\)', SOURCE).group(1)
 check("error message", f"`{message}`" in PAGES["docs/requests.md"], True)
 

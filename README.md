@@ -47,7 +47,7 @@ Put the keys in `mycroft.conf`:
 | `voice` | `default` | The voice name for the server. With `default`, the plugin sends no voice. |
 | `lang` | the global `lang` | The language when a call gives none. |
 
-When `host` is not set, the plugin sends each sentence to a public server. To keep your text on your own hardware, [run your own server](docs/servers.md).
+When `host` is not set, the plugin sends each sentence to a public server. When that server fails, the plugin sends the sentence to the other public server too. To keep your text on your own hardware, [run your own server](docs/servers.md).
 
 ## Example
 
