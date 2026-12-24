@@ -44,7 +44,7 @@ The query parameters are:
 | `voice` | When the `voice` argument of `get_tts` has a value other than `default`. |
 | `utterance` | In the v2 request only. It holds the text. |
 
-In the legacy request, the plugin puts the text in the URL path and does not escape the characters `/`, `?` and `#`. With a `/` in the text, `ovos-tts-server` finds no matching endpoint and the request fails. With a `?` or a `#`, the server speaks only the text before that character.
+In the legacy request, the plugin puts the text in the URL path and does not escape the characters `/`, `?` and `#`. With a `/` in the text, `ovos-tts-server` finds no matching endpoint and the request fails. With a `?` or a `#`, the server speaks only the text before that character. [Issue 62](https://github.com/OpenVoiceOS/ovos-tts-server-plugin/issues/62) tracks this limit.
 
 ## Language and voice
 
